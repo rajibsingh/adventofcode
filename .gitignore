@@ -2,3 +2,8 @@
 .idea/*
 *.dSYM
 *.log
+*/.claude/*
+
+# C++ executables named after the puzzle, such as day1-1 or day10-2.
+/aoc[0-9]*/day[0-9]*/cpp/day[0-9]-[12]
+/aoc[0-9]*/day[0-9]*/cpp/day[0-9][0-9]-[12]

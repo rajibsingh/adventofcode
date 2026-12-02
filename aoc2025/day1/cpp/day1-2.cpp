@@ -6,8 +6,8 @@ using namespace std;
 
 int main() {
     // open the text file (relative to this executable's working dir)
-    // ifstream f("../res/sample-input.txt");
-    ifstream f("../res/input.txt"); 
+    ifstream f("../res/sample-input.txt");
+    // ifstream f("../res/input.txt"); 
 
     //check if it is opened
     if (!f.is_open()) {
@@ -32,6 +32,7 @@ int main() {
             continue;
         }
 
+        cout << "*** Processing: " << line << endl;
 
         if (direction == 'L') {
             dialAfter = (dial - turns + 100) % 100;
@@ -52,10 +53,14 @@ int main() {
             continue;
         }
 
-        dial = dialAfter;
+        cout << "\tDial: " << dial << " -> " << dialAfter << endl;
+        cout << "\tTimes at zero so far: " << timesAtZero << endl;
 
         int rotations = turns / 100;
         timesAtZero += rotations;
+
+        cout << "\tAdded " << rotations << " for full rotations, total now: " << timesAtZero << endl;
+        dial = dialAfter;
     }
 
     cout << "times at zero: " << timesAtZero << endl;
